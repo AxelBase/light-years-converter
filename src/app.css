@@ -1,0 +1,127 @@
+/* src/app.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  /* Light Mode - Red Violet Theme */
+  --primary-bg: #fff5f9;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(199, 21, 133, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(199, 21, 133, 0.1);
+  
+  --color-brand: #C71585;
+  --color-brand-hover: #e01b96;
+  --color-text-main: #2d1624;
+  --color-text-muted: #7d6072;
+  
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --blob-color-1: #ffd1eb;
+  --blob-color-2: #fbcfe8;
+}
+
+[data-bs-theme="dark"] {
+  /* Dark Mode - Deep Violet Theme */
+  --primary-bg: #1a0b14;
+  --glass-bg: rgba(45, 22, 36, 0.7);
+  --glass-border: rgba(199, 21, 133, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  
+  --color-brand: #ff4db2;
+  --color-brand-hover: #ff70c1;
+  --color-text-main: #fce7f3;
+  --color-text-muted: #d4a5bc;
+  
+  --input-bg: rgba(26, 11, 20, 0.6);
+  --blob-color-1: #4a042e;
+  --blob-color-2: #31021d;
+}
+
+/* --- Global Styles --- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--primary-bg);
+  color: var(--color-text-main);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-top: 100px;
+}
+
+/* --- Floating Background Blobs --- */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(100px);
+  opacity: 0.5;
+  animation: floatBlob 25s infinite alternate ease-in-out;
+}
+body::before { background: var(--blob-color-1); top: -10%; left: -10%; }
+body::after { background: var(--blob-color-2); bottom: -10%; right: -10%; animation-delay: -12s; }
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(100px, 50px) scale(1.2); }
+}
+
+/* --- Glassmorphism UI --- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  border-radius: 30px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(199, 21, 133, 0.2);
+}
+
+/* --- Bubbly Elements --- */
+.wrap-input {
+  width: 75%;
+  min-height: 80px;
+  background: var(--input-bg);
+  border: 2px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  color: var(--color-text-main);
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-align: center;
+  resize: none;
+  transition: all 0.3s ease;
+  margin: 0 auto;
+  display: block;
+}
+
+.wrap-input:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 20px rgba(199, 21, 133, 0.2);
+  transform: scale(1.02);
+}
+
+.btn-bouncy {
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-bouncy:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 10px 20px rgba(199, 21, 133, 0.3);
+}
+
+/* --- Typography --- */
+.text-brand { color: var(--color-brand); }
+.bg-brand { background-color: var(--color-brand); }
